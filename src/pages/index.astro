@@ -25,9 +25,9 @@ import Layout from "../layouts/Layout.astro";
     >
       <p>
         Hoi, mijn naam is Jeroen en ik ben liever lui dan moe. Want door mijn
-        narcolepsie ben ik helaas altijd moe. Daardoor blijft er te weinig tijd
-        over om lui te zijn. Niet ideaal, maar wel een constante motivator om
-        altijd de slimste en snelst werkende oplossing te vinden.
+        narcolepsie ben ik helaas altijd moe, waardoor er te weinig tijd
+        overblijft om lui te zijn. Niet ideaal, maar wel een constante motivator
+        om altijd de slimste en snelst werkende oplossing te vinden.
       </p>
       <p>
         Als 's werelds slaperigste softwareontwikkelaar zoek ik die oplossingen
@@ -37,15 +37,35 @@ import Layout from "../layouts/Layout.astro";
         méér moe zijn dan ik ben.
       </p>
       <p>
-        Voor vragen daarover <del>mag</del>
-        <ins class="not-italic">moet</ins> je mij altijd wakker maken, dus je kunt
-        het best{" "}
-        <a
-          href="mailto:jeroen@trines.info"
-          class="border-b border-olive-400 text-olive-900 no-underline transition-colors hover:border-olive-900 dark:border-olive-500 dark:text-olive-100 dark:hover:border-olive-100"
-          >een e-mail sturen</a
-        >.
+        Voor vragen daarover <del>moet</del>
+        <ins class="not-italic">mag</ins> je mij altijd wakker maken, met een e-mailnotificatie.
+      </p>
+      <p class="flex items-baseline gap-2">
+        <span class="text-olive-900 dark:text-olive-100"
+          >jeroen@trines.info</span
+        >
+        <button
+          class="email-copy-btn text-xxs cursor-pointer bg-transparent font-mono font-light tracking-wider text-olive-500 transition-colors duration-100 hover:text-olive-900 dark:text-olive-400 dark:hover:text-olive-100"
+          data-email="jeroen@trines.info"
+          aria-label="Kopieer e-mailadres"
+        >
+          kopiëren
+        </button>
       </p>
     </div>
   </main>
+
+  <script>
+    document
+      .querySelectorAll<HTMLButtonElement>(".email-copy-btn")
+      .forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          await navigator.clipboard.writeText(btn.dataset.email ?? "");
+          btn.textContent = "gekopieerd!";
+          setTimeout(() => {
+            btn.textContent = "kopiëren";
+          }, 2000);
+        });
+      });
+  </script>
 </Layout>
