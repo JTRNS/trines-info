@@ -2,14 +2,9 @@
 import Layout from "../layouts/Layout.astro";
 ---
 
-<Layout title="Over — trines.info">
+<Layout title="Over mij — trines.info">
   <main class="mx-auto max-w-3xl px-4 py-12">
     <header class="mb-10">
-      <p
-        class="mb-3 font-mono text-xs tracking-widest text-olive-400 uppercase dark:text-olive-500"
-      >
-        over
-      </p>
       <h1
         class="font-sans text-3xl font-bold tracking-tight text-gray-900 dark:text-olive-100"
       >
@@ -19,53 +14,27 @@ import Layout from "../layouts/Layout.astro";
         's Werelds slaperigste softwareontwikkelaar
       </p>
     </header>
-
-    <div
-      class="flex flex-col gap-4 text-base leading-relaxed text-olive-800 dark:text-olive-200"
+    <p
+      class="mbe-4 text-base leading-relaxed text-olive-800 max-inline-md dark:text-olive-200"
     >
-      <p>
-        Hoi, mijn naam is Jeroen en ik ben liever lui dan moe. Want door mijn
-        narcolepsie ben ik helaas altijd moe, waardoor er te weinig tijd
-        overblijft om lui te zijn. Niet ideaal, maar wel een constante motivator
-        om altijd de slimste en snelst werkende oplossing te vinden.
-      </p>
-      <p>
-        Als 's werelds slaperigste softwareontwikkelaar zoek ik die oplossingen
-        vaak achter mijn beeldscherm. Daar werk ik met plezier aan applicaties
-        die tijdrovende toetsenbordtirades vervangen door muisklik-en-klaar
-        momenten. Dat werk doe ik ook graag voor anderen die hun beeldschermwerk
-        méér moe zijn dan ik ben.
-      </p>
-      <p>
-        Voor vragen daarover <del>moet</del>
-        <ins class="not-italic">mag</ins> je mij altijd wakker maken, met een e-mailnotificatie.
-      </p>
-      <p class="flex items-baseline gap-2">
-        <span class="text-olive-900 dark:text-olive-100"
-          >jeroen@trines.info</span
-        >
-        <button
-          class="email-copy-btn text-xxs cursor-pointer bg-transparent font-mono font-light tracking-wider text-olive-500 transition-colors duration-100 hover:text-olive-900 dark:text-olive-400 dark:hover:text-olive-100"
-          data-email="jeroen@trines.info"
-          aria-label="Kopieer e-mailadres"
-        >
-          kopiëren
-        </button>
-      </p>
-    </div>
+      Hoi, mijn naam is Jeroen en ik ben liever lui dan moe. Want door mijn
+      narcolepsie ben ik altijd moe, waardoor er weinig tijd overblijft om lui
+      te zijn. Niet ideaal, maar wel een constante motivator om altijd de
+      slimste en snelst werkende oplossing te vinden.
+    </p>
+    <p
+      class="mbe-4 text-base leading-relaxed text-olive-800 max-inline-md dark:text-olive-200"
+    >
+      Als 's werelds slaperigste softwareontwikkelaar zoek ik die oplossingen
+      vaak achter mijn beeldscherm. Daar werk ik met plezier aan applicaties die
+      tijdrovende toetsenbordtirades vervangen door muisklik-en-klaar momenten,
+      voor iedereen die het beeldschermwerk méér moe is dan ik ben.
+    </p>
+    <p
+      class="text-base leading-relaxed text-olive-800 max-inline-md dark:text-olive-200"
+    >
+      Voor vragen daarover <del>moet</del>
+      <ins class="italic no-underline">mag</ins> je mij altijd wakker maken.
+    </p>
   </main>
-
-  <script>
-    document
-      .querySelectorAll<HTMLButtonElement>(".email-copy-btn")
-      .forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          await navigator.clipboard.writeText(btn.dataset.email ?? "");
-          btn.textContent = "gekopieerd!";
-          setTimeout(() => {
-            btn.textContent = "kopiëren";
-          }, 2000);
-        });
-      });
-  </script>
 </Layout>

@@ -56,30 +56,28 @@ const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
 </header>
 
 <div id="nav-drawer" popover="auto" aria-label="Navigatie">
-  <div class="flex justify-end p-4 pb-2">
-    <button
-      popovertarget="nav-drawer"
-      popovertargetaction="hide"
-      class="flex h-10 w-10 items-center justify-center rounded-lg text-gray-700 transition-colors hover:bg-gray-100 dark:text-olive-300 dark:hover:bg-olive-800"
-      aria-label="Menu sluiten"
+  <button
+    popovertarget="nav-drawer"
+    popovertargetaction="hide"
+    class="ms-auto me-4 mt-4 mb-2 flex h-10 w-10 items-center justify-center rounded-lg text-gray-700 transition-colors hover:bg-gray-100 dark:text-olive-300 dark:hover:bg-olive-800"
+    aria-label="Menu sluiten"
+  >
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
     >
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="20"
-        height="20"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-      >
-        <line x1="18" y1="6" x2="6" y2="18"></line>
-        <line x1="6" y1="6" x2="18" y2="18"></line>
-      </svg>
-    </button>
-  </div>
+      <line x1="18" y1="6" x2="6" y2="18"></line>
+      <line x1="6" y1="6" x2="18" y2="18"></line>
+    </svg>
+  </button>
   <nav class="flex flex-col gap-1 px-4">
     <a
       href="/"

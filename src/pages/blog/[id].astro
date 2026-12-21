@@ -22,8 +22,8 @@ const datumFormatter = new Intl.DateTimeFormat("nl-NL", { dateStyle: "long" });
       class="inline-block text-sm text-gray-400 hover:text-gray-600 dark:text-olive-500 dark:hover:text-olive-300"
       href={`/#${post.id}`}>← Terug naar overzicht</a
     >
-    <article class="mt-4">
-      <header>
+    <article class="prose dark:prose-invert mt-4">
+      <header class="not-prose">
         <h1 class="font-pixel text-5xl leading-tight">{post.data.title}</h1>
         <p class="dark:text-olive-400">
           <span>Door {post.data.author}</span>
@@ -44,9 +44,7 @@ const datumFormatter = new Intl.DateTimeFormat("nl-NL", { dateStyle: "long" });
           )
         }
       </header>
-      <div class="prose dark:prose-invert">
-        <Content />
-      </div>
+      <Content />
     </article>
   </main>
 </Layout>
