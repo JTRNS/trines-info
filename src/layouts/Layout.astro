@@ -4,8 +4,48 @@ import Header from "../components/Header.astro";
 
 interface Props {
   title?: string;
+  description?: string;
+  image?: string;
+  type?: "website" | "article";
 }
-const { title = "trines.info" } = Astro.props;
+const {
+  title = "trines.info",
+  description = "Jeroen Trines is 's werelds slaperigste softwareontwikkelaar. Hij bouwt applicaties die tijdrovende toetsenbordtirades vervangen door muisklik-en-klaar momenten.",
+  image = "/og-card.png",
+  type = "website",
+} = Astro.props;
+
+const site = Astro.site ?? new URL("https://trines.info/");
+const siteURL = site.origin;
+const canonical = new URL(Astro.url.pathname, site).href;
+const imageURL = new URL(image, site).href;
+const imageAlt = "Jeroen Trines — 's Werelds slaperigste softwareontwikkelaar";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${siteURL}/#person`,
+      name: "Jeroen Trines",
+      url: `${siteURL}/`,
+      jobTitle: "Softwareontwikkelaar",
+      description:
+        "Jeroen Trines is 's werelds slaperigste softwareontwikkelaar.",
+      email: "jeroen@trines.info",
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteURL}/#website`,
+      url: `${siteURL}/`,
+      name: "trines.info",
+      description,
+      inLanguage: "nl-NL",
+      author: { "@id": `${siteURL}/#person` },
+      publisher: { "@id": `${siteURL}/#person` },
+    },
+  ],
+};
 ---
 
 <!doctype html>
@@ -17,6 +57,28 @@ const { title = "trines.info" } = Astro.props;
     <link rel="icon" href="/favicon.ico" />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content="trines.info" />
+    <meta property="og:locale" content="nl_NL" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageURL} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageURL} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body class="isolate">
     <Header />

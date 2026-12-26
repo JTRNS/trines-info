@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#f7f7f2"/>
+
+  <!-- Monogram -->
+  <rect x="80" y="76" width="72" height="72" rx="16" fill="#f97316"/>
+  <text x="116" y="124" text-anchor="middle" font-family="Geist, sans-serif" font-weight="700" font-size="34" letter-spacing="-1" fill="#ffffff">JT</text>
+
+  <!-- Site label -->
+  <text x="1120" y="118" text-anchor="end" font-family="Geist Mono, monospace" font-size="19" letter-spacing="2.4" fill="#6f7768">TRINES.INFO</text>
+
+  <!-- Name and tagline -->
+  <text x="78" y="340" font-family="Geist, sans-serif" font-weight="700" font-size="96" letter-spacing="-3.5" fill="#1c211a">Jeroen Trines</text>
+  <text x="82" y="402" font-family="Geist Mono, monospace" font-size="27" fill="#5c6456">'s Werelds slaperigste softwareontwikkelaar</text>
+
+  <!-- Footer rule and labels -->
+  <line x1="80" y1="490" x2="1120" y2="490" stroke="#d8dbd0" stroke-width="1.5"/>
+  <text x="80" y="548" font-family="Geist Mono, monospace" font-size="21" letter-spacing="1.2" fill="#1c211a">trines.info</text>
+  <text x="1120" y="548" text-anchor="end" font-family="Geist Mono, monospace" font-size="21" letter-spacing="1.6" fill="#6f7768">OVER · FEED · MAIL</text>
+</svg>
